@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adobe PhotoShop CS6 | danielka1235</title>
+    <style>
+        :root {
+            --primary-color: #001E36;
+            --accent-color: #00C8FF;
+            --purple-glow: #7000ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #020202;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон */
+        .bg-blobs {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            filter: blur(120px);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--accent-color);
+            opacity: 0.2;
+            animation: pulseBg 10s infinite alternate ease-in-out;
+        }
+
+        .blob1 { width: 600px; height: 600px; top: -200px; left: -100px; }
+        .blob2 { width: 500px; height: 500px; bottom: -150px; right: -100px; background: var(--purple-glow); animation-delay: -5s; }
+
+        @keyframes pulseBg {
+            from { transform: scale(1); opacity: 0.15; }
+            to { transform: scale(1.2); opacity: 0.25; }
+        }
+
+        .card-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .card-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110%; height: 110%;
+            background: linear-gradient(45deg, var(--accent-color), var(--purple-glow));
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: glowRotate 8s infinite linear;
+        }
+
+        @keyframes glowRotate {
+            0% { filter: blur(80px) hue-rotate(0deg); }
+            100% { filter: blur(80px) hue-rotate(360deg); }
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 50px 45px;
+            width: 90%;
+            max-width: 460px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+            position: relative;
+        }
+
+        .pc-only-label {
+            color: #ff4d4d;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+            text-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 25px; right: 30px;
+            font-size: 10px;
+            background: rgba(0, 255, 128, 0.05);
+            color: #00ff80;
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 255, 128, 0.15);
+            text-transform: uppercase;
+            display: flex; align-items: center; gap: 6px;
+            letter-spacing: 1px;
+        }
+
+        .status-dot {
+            width: 6px; height: 6px; background: #00ff80; border-radius: 50%;
+            box-shadow: 0 0 10px #00ff80;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        .seller-name {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            display: block;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(0, 200, 255, 0.5);
+        }
+
+        .adobe-logo {
+            width: 110px; height: 110px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 25px rgba(0, 200, 255, 0.3));
+            animation: floatIcon 6s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 { font-size: 28px; margin: 0; font-weight: 700; letter-spacing: -0.5px; }
+
+        /* Контейнер для кнопок */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .download-btn {
+            flex: 1;
+            padding: 15px 10px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .download-btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 200, 255, 0.4);
+        }
+
+        /* Стиль для второй кнопки (чуть темнее или прозрачнее, чтобы не спорили) */
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .instruction {
+            margin-top: 35px;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.5);
+            border-top: 1px solid var(--border);
+            padding-top: 30px;
+        }
+
+        .instruction b { color: #fff; font-size: 12px; letter-spacing: 1px; }
+
+        .step { margin-bottom: 15px; display: flex; align-items: flex-start; }
+        .step-num { color: var(--accent-color); margin-right: 15px; font-weight: bold; font-family: monospace; }
+        
+        @media (max-width: 480px) {
+            .glass-card { padding: 30px 20px; }
+            .adobe-logo { width: 80px; height: 80px; }
+            h1 { font-size: 22px; }
+            .btn-container { flex-direction: column; }
+            .status-badge { top: 15px; right: 15px; font-size: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blobs">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+    </div>
+
+    <div class="card-wrapper">
+        <div class="card-glow"></div>
+        
+        <div class="glass-card">
+            <div class="status-badge">
+                <div class="status-dot"></div> stable / safe
+            </div>
+
+            <span class="pc-only-label">PC ONLY</span>
+            <span class="seller-name">danielka1235</span>
+            
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" alt="Adobe Logo" class="adobe-logo">
+            
+            <h1>Photoshop <span style="color:var(--accent-color)">CS6</span></h1>
+            <p style="opacity:0.4; font-size:12px; margin-top: 8px;">FULL VERSION-НЕТУ ВИРУСОВ</p>
+
+            <div class="btn-container">
+                <a href="https://disk.yandex.ru/d/Jt1B1dC4uafIMg" class="download-btn">Сервер 1</a>
+            </div>
+
+            <div class="instruction">
+                <b>ИНСТРУКЦИЯ ПО УСТАНОВКЕ:</b><br><br>
+                <div class="step">
+                    <span class="step-num">[01]</span>
+                    <span>Скачайте и <b>ПРОСТО</b> откройте файл Photoshop [penX].exe </span>
+                </div>
+                <div class="step">
+                    <span class="step-num">[02]</span>
+                    <span>Далее <b>ПРОСТО</b> следуйте инструкции по установке.</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">[03]</span>
+                    <span>Не забудьте подтвердить заказ на <b>FunPay</b>!</span>
+                </div>
+                <div class="step">
+                    <span class="step-num"></span>
+                    <span style="margin-left: 30px;"><b>НИКАКИХ ВИРУСОВ, ПОЛЬЗУЕМСЯ ВСЕЙ КОМАНДОЙ.</b></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
